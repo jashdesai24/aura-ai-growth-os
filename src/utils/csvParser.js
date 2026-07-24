@@ -1,3 +1,5 @@
+
+// src/utils/csvParser.js
 import Papa from 'papaparse'
 
 // Expected CSV columns (case-insensitive, order doesn't matter):
@@ -15,9 +17,13 @@ export function parseCSVFile(file) {
   })
 }
 
-// Validates that the minimum required columns exist before we try to derive metrics.
-export function validateRows(fields = []) {
+// Validates that the minimum required columns exist, AND that there's at
+// least one actual data row (a header-only CSV would otherwise pass column
+// checks and silently upload nothing).
+export function validateRows(fields = [], rowCount = 0) {
   const required = ['customer_name', 'product_name', 'order_value', 'order_date']
   const missing = required.filter((r) => !fields.includes(r))
-  return { valid: missing.length === 0, missing }
+  if (missing.length > 0) return { valid: false, missing, empty: false }
+  if (rowCount === 0) return { valid: false, missing: [], empty: true }
+  return { valid: true, missing: [], empty: false }
 }
