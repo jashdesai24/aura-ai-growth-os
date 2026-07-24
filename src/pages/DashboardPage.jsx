@@ -1,3 +1,4 @@
+// src/pages/DashboardPage.jsx
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Card } from '@/components/ui/Card'
@@ -27,6 +28,7 @@ import { ExecutiveSummaryCard } from '@/components/dashboard/ExecutiveSummaryCar
 import { KpiComparisonCard } from '@/components/dashboard/KpiComparisonCard'
 import { OpportunityPanel } from '@/components/dashboard/OpportunityPanel'
 import { RiskPanel } from '@/components/dashboard/RiskPanel'
+import { ExportReportButton } from '@/components/dashboard/ExportReportButton'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 14 },
@@ -86,9 +88,12 @@ export function DashboardPage() {
             Here's what's happening with your business today.
           </p>
         </div>
-        <div className="hidden items-center gap-2 rounded-full border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-muted)] dark:border-[var(--color-border-dark)] sm:flex">
-          <PulseDot />
-          {isDemoData ? 'Showing demo data' : `Showing data from ${fileName}`}
+        <div className="flex items-center gap-2">
+          <ExportReportButton aiInsightsData={aiInsights.data} disabled={aiInsights.data.isEmpty} />
+          <div className="hidden items-center gap-2 rounded-full border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-muted)] dark:border-[var(--color-border-dark)] sm:flex">
+            <PulseDot />
+            {isDemoData ? 'Showing demo data' : `Showing data from ${fileName}`}
+          </div>
         </div>
       </motion.div>
 

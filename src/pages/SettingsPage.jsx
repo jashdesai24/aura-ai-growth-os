@@ -1,3 +1,4 @@
+// src/pages/SettingsPage.jsx
 import { useEffect, useState } from 'react'
 import { UploadCloud, CheckCircle2, AlertCircle, Trash2, Loader2 } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
@@ -43,15 +44,18 @@ export function SettingsPage() {
     setIsParsing(true)
     try {
       const { rows, fields } = await parseCSVFile(file)
-      const { valid, missing } = validateRows(fields)
-      if (!valid) {
+      const { valid, missing, empty } = validateRows(fields, rows.length)
+      if (empty) {
+        setError('This CSV has no data rows — add at least one order and try again.')
+        setPreview(null)
+      } else if (!valid) {
         setError(`Missing required column(s): ${missing.join(', ')}`)
         setPreview(null)
       } else {
         setPreview({ rows, fields, fileName: file.name })
       }
     } catch {
-      setError('Could not parse this file. Please upload a valid CSV.')
+      setError('Could not parse this file. Please make sure it is a valid CSV.')
     } finally {
       setIsParsing(false)
       e.target.value = ''
@@ -66,7 +70,11 @@ export function SettingsPage() {
       await uploadData(preview.fileName, preview.rows)
       setPreview(null)
     } catch (err) {
-      setError(`Upload failed: ${err.message}. Is the backend running?`)
+      setError(
+        err.isNetworkError
+          ? "Couldn't reach the server — please check that the backend is running and try again."
+          : `Upload rejected: ${err.message}`
+      )
     } finally {
       setIsSubmitting(false)
     }
@@ -77,7 +85,11 @@ export function SettingsPage() {
     try {
       await clearData()
     } catch (err) {
-      setError(`Couldn't clear data: ${err.message}. Is the backend running?`)
+      setError(
+        err.isNetworkError
+          ? "Couldn't reach the server — please check that the backend is running and try again."
+          : `Couldn't clear data: ${err.message}`
+      )
     }
   }
 
