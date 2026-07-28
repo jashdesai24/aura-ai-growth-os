@@ -7,7 +7,7 @@ import { AnimatedCounter } from '@/components/landing/AnimatedCounter'
 import { DashboardPreview } from '@/components/landing/DashboardPreview'
 import { TestimonialCard } from '@/components/landing/TestimonialCard'
 import { Footer } from '@/components/landing/Footer'
-import { metrics, whyAura, testimonials } from '@/data/landingData'
+import { metrics, whyVertexIQ, testimonials } from '@/data/landingData'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -42,7 +42,7 @@ export function LandingPage() {
             transition={{ duration: 0.55, delay: 0.15 }}
             className="mx-auto mt-5 max-w-xl text-base text-[var(--color-muted)] dark:text-[var(--color-muted-dark)] lg:text-lg"
           >
-            AURA AI turns your raw customer data into churn predictions, product
+            VertexIQ turns your raw customer data into churn predictions, product
             recommendations, sales forecasts, and a prioritized list of what to do today.
           </motion.p>
 
@@ -107,7 +107,7 @@ export function LandingPage() {
         <DashboardPreview />
       </motion.div>
 
-      {/* Why AURA AI */}
+      {/* Why VertexIQ */}
       <div className="mx-auto max-w-6xl px-6 py-10 lg:px-12">
         <motion.h2
           initial={{ opacity: 0, y: 12 }}
@@ -116,10 +116,10 @@ export function LandingPage() {
           transition={{ duration: 0.5 }}
           className="mb-6 text-center text-2xl font-bold lg:text-3xl"
         >
-          Why AURA AI?
+          Why VertexIQ?
         </motion.h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {whyAura.map((v, i) => (
+          {whyVertexIQ.map((v, i) => (
             <motion.div
               key={v.title}
               initial={{ opacity: 0, y: 16 }}

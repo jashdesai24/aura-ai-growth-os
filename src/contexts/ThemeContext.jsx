@@ -7,7 +7,15 @@ export const ThemeContext = createContext(null)
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('aura-theme')
+    // Migrate from legacy key ('aura-theme') to new key ('vertexiq-theme')
+    // transparently — existing users' preference is preserved on first load.
+    const legacy = localStorage.getItem('aura-theme')
+    if (legacy) {
+      localStorage.setItem('vertexiq-theme', legacy)
+      localStorage.removeItem('aura-theme')
+      return legacy
+    }
+    const saved = localStorage.getItem('vertexiq-theme')
     if (saved) return saved
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
@@ -19,7 +27,7 @@ export function ThemeProvider({ children }) {
     } else {
       root.classList.remove('dark')
     }
-    localStorage.setItem('aura-theme', theme)
+    localStorage.setItem('vertexiq-theme', theme)
   }, [theme])
 
   const toggleTheme = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), [])

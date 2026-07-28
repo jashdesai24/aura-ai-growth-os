@@ -25,7 +25,7 @@ export function Sidebar({ open, onClose }) {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-accent)] text-white">
               <Sparkles size={16} />
             </div>
-            <span className="text-base font-semibold">AURA AI</span>
+            <span className="text-base font-semibold">VertexIQ</span>
           </div>
           <button onClick={onClose} className="text-[var(--color-muted)] lg:hidden">
             <X size={20} />
@@ -60,7 +60,7 @@ export function Sidebar({ open, onClose }) {
         </nav>
 
         <div className="border-t border-[var(--color-border)] px-5 py-4 text-xs text-[var(--color-muted)] dark:border-[var(--color-border-dark)]">
-          AURA AI v0.1 — MVP
+          VertexIQ v0.1
         </div>
       </aside>
     </>

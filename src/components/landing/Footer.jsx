@@ -11,7 +11,7 @@ export function Footer() {
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--color-accent)] text-white">
               <Sparkles size={14} />
             </div>
-            <span className="text-sm font-semibold">AURA AI</span>
+            <span className="text-sm font-semibold">VertexIQ</span>
           </div>
           <p className="mt-2 text-xs text-[var(--color-muted)] dark:text-[var(--color-muted-dark)]">
             Your AI Growth Operating System.
@@ -37,7 +37,7 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <p className="mx-auto mt-8 max-w-6xl text-xs text-[var(--color-muted)]">© 2026 AURA AI. Built as a portfolio project.</p>
+      <p className="mx-auto mt-8 max-w-6xl text-xs text-[var(--color-muted)]">© 2026 VertexIQ. Built as a portfolio project.</p>
     </footer>
   )
 }

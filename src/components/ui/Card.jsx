@@ -8,7 +8,7 @@ export function Card({ children, className, ...props }) {
       className={cn(
         'rounded-[var(--radius-card)] border border-[var(--color-border)] dark:border-[var(--color-border-dark)]',
         'bg-[var(--color-surface)] dark:bg-[var(--color-surface-dark)]',
-        'p-5',
+        'p-5 shadow-sm transition-all duration-200',
         className
       )}
       {...props}

@@ -19,7 +19,7 @@ export function Navbar({ onMenuClick }) {
           <Menu size={20} />
         </button>
         <h1 className="text-sm font-semibold text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">
-          {current?.label ?? 'AURA AI'}
+          {current?.label ?? 'VertexIQ'}
         </h1>
       </div>
 

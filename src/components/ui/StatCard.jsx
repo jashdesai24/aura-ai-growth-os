@@ -17,20 +17,22 @@ export function StatCard({ label, value, change, format, icon }) {
         : formatNumber(value)
 
   return (
-    <Card className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/5">
-      <div className="flex items-center justify-between">
-        <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-muted)] dark:text-[var(--color-muted-dark)]">
-          {label}
-        </p>
-        {Icon && (
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--color-accent-soft)] text-[var(--color-accent)] dark:bg-[var(--color-accent-soft-dark)]">
-            <Icon size={14} />
-          </div>
-        )}
+    <Card className="flex h-full flex-col justify-between hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--color-accent)]/20">
+      <div>
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-muted)] dark:text-[var(--color-muted-dark)]">
+            {label}
+          </p>
+          {Icon && (
+            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--color-accent-soft)] text-[var(--color-accent)] dark:bg-[var(--color-accent-soft-dark)]">
+              <Icon size={14} />
+            </div>
+          )}
+        </div>
+        <p className="font-data mt-3 text-2xl font-semibold">{displayValue}</p>
       </div>
-      <p className="font-data mt-2 text-2xl font-semibold">{displayValue}</p>
       <div
-        className={`mt-2 flex items-center gap-1 text-xs font-medium ${
+        className={`mt-3 flex items-center gap-1.5 text-xs font-medium ${
           isPositive ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
         }`}
       >

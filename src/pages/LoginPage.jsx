@@ -20,7 +20,7 @@ export function LoginPage() {
       <Card className="w-full max-w-sm">
         <h1 className="text-lg font-semibold">Welcome back</h1>
         <p className="mt-1 text-sm text-[var(--color-muted)] dark:text-[var(--color-muted-dark)]">
-          Log in to your AURA AI workspace
+          Log in to your VertexIQ workspace
         </p>
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">

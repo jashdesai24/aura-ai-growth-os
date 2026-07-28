@@ -10,7 +10,7 @@ export function PublicLayout() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-accent)] text-white">
             <Sparkles size={16} />
           </div>
-          <span className="text-base font-semibold">AURA AI</span>
+          <span className="text-base font-semibold">VertexIQ</span>
         </Link>
         <div className="flex items-center gap-3 text-sm">
           <Link to="/login" className="text-[var(--color-muted)] hover:text-[var(--color-ink)] dark:hover:text-[var(--color-ink-dark)]">

@@ -8,7 +8,7 @@ export const metrics = [
   { id: 'revenue', value: 12, suffix: 'M+', label: 'Revenue Influenced', prefix: '$' },
 ]
 
-export const whyAura = [
+export const whyVertexIQ = [
   { icon: TrendingDown, title: 'Predict', desc: 'Spot churn, demand shifts, and risk before they hit your revenue.' },
   { icon: ShoppingBag, title: 'Recommend', desc: 'Personalized product recommendations for every customer segment.' },
   { icon: LineChart, title: 'Forecast', desc: 'See next month\'s numbers with confidence intervals, not guesswork.' },
@@ -19,7 +19,7 @@ export const testimonials = [
   {
     name: 'Ritika Sharma',
     company: 'Founder, Lumière Skincare',
-    quote: 'AURA flagged a churn spike in our loyalty segment two weeks before it would have shown up in revenue. We ran a win-back campaign and saved most of them.',
+    quote: 'VertexIQ flagged a churn spike in our loyalty segment two weeks before it would have shown up in revenue. We ran a win-back campaign and saved most of them.',
   },
   {
     name: 'Arjun Kapoor',
