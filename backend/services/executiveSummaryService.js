@@ -2,7 +2,7 @@
 // into the plain-English Executive Summary shown at the top of the Dashboard.
 // This is the one function an LLM-based AI Advisor (Sprint 9) would replace —
 // everything else in this file (the inputs) stays exactly the same.
-export function buildExecutiveSummary({ metrics, insights, churnSummary, topCustomerSharePct, topProductSharePct, opportunities }) {
+export function buildExecutiveSummary({ metrics, insights, churnSummary, topCustomerSharePct: _topCustomerSharePct, topProductSharePct, opportunities }) {
   const revenueTrend =
     metrics.revenueGrowthPct > 0
       ? `Revenue increased ${metrics.revenueGrowthPct}% last period.`

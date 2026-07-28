@@ -2,7 +2,7 @@
 // computed metrics/churn data. Every alert/opportunity carries priority,
 // reason, and a recommended action so the UI never has to guess "why".
 
-export function generateSmartAlerts({ metrics, churnList, churnSummary, topCustomerSharePct, demandSpikes }) {
+export function generateSmartAlerts({ metrics, churnList: _churnList, churnSummary, topCustomerSharePct, demandSpikes }) {
   const alerts = []
 
   if (churnSummary.highCount > 0) {

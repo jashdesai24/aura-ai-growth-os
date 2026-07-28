@@ -10,7 +10,6 @@ export function AnimatedCounter({ value, suffix = '', prefix = '', decimals = 0,
 
   useEffect(() => {
     if (!isInView) return
-    let start = 0
     const startTime = performance.now()
     function tick(now) {
       const progress = Math.min((now - startTime) / (duration * 1000), 1)

@@ -19,12 +19,12 @@ export const NAV_ITEMS = [
   { label: 'Business Health', path: '/app/business-health', icon: HeartPulse, status: 'live' },
   { label: 'Decision Center', path: '/app/decision-center', icon: Sparkles, status: 'live' },
   { label: 'Customer Analytics', path: '/app/customers', icon: Users, status: 'placeholder' },
-  { label: 'Churn Prediction', path: '/app/churn', icon: TrendingDown, status: 'placeholder' },
-  { label: 'Product Recommendation', path: '/app/recommendations', icon: ShoppingBag, status: 'placeholder' },
+  { label: 'Churn Prediction', path: '/app/churn', icon: TrendingDown, status: 'live' },
+  { label: 'Product Recommendation', path: '/app/recommendations', icon: ShoppingBag, status: 'live' },
   { label: 'Sales Forecast', path: '/app/forecast', icon: LineChart, status: 'placeholder' },
   { label: 'Review Sentiment', path: '/app/sentiment', icon: MessageSquareText, status: 'placeholder' },
   { label: 'Reports', path: '/app/reports', icon: FileBarChart2, status: 'placeholder' },
-  { label: 'Settings', path: '/app/settings', icon: Settings, status: 'placeholder' },
+  { label: 'Settings', path: '/app/settings', icon: Settings, status: 'live' },
 ]
 
 export const PROFILE_PATH = '/app/profile'

@@ -4,7 +4,7 @@ import { logger } from '../utils/logger.js'
 // AppError instances carry their own statusCode; Mongoose validation/cast
 // errors are recognized and mapped to a clean 400 instead of an opaque 500;
 // anything else is treated as an unexpected 500 and logged with its stack.
-export function errorHandler(err, req, res, next) {
+export function errorHandler(err, req, res, _next) {
   if (err.name === 'ValidationError') {
     // Mongoose schema validation failure (e.g. a required field missing on a
     // sub-document Papa Parse produced) — collect the individual field messages.
