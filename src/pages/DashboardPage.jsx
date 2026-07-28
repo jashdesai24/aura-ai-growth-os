@@ -22,7 +22,7 @@ import { useBackendResource } from '@/hooks/useBackendResource'
 import { api } from '@/services/apiClient'
 import { getLocalDashboard, getLocalAlerts, getLocalAIInsights } from '@/services/localFallback'
 import { fetchAndGenerateAIInsights } from '@/services/aiInsightEngine'
-import { LoadingState, ErrorState, FallbackBanner } from '@/components/ui/AsyncState'
+import { ErrorState, FallbackBanner, SectionEmptyState } from '@/components/ui/AsyncState'
 import { formatCurrency } from '@/utils/format'
 import { ExecutiveSummaryCard } from '@/components/dashboard/ExecutiveSummaryCard'
 import { KpiComparisonCard } from '@/components/dashboard/KpiComparisonCard'
@@ -35,15 +35,40 @@ const fadeUp = {
   show: { opacity: 1, y: 0 },
 }
 
-// Premium-pass hero page: same widgets as Sprint 3, upgraded with staggered
-// entrance motion, hover elevation, and tighter visual hierarchy.
+function DashboardSkeleton() {
+  return (
+    <div className="space-y-6 animate-pulse">
+      <div className="flex items-center justify-between">
+        <div className="h-10 w-48 rounded-lg bg-gray-200 dark:bg-white/10" />
+        <div className="h-8 w-32 rounded-lg bg-gray-200 dark:bg-white/10" />
+      </div>
+      <div className="h-40 rounded-[var(--radius-card)] bg-gray-200 dark:bg-white/5" />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="h-[200px] rounded-[var(--radius-card)] bg-gray-200 dark:bg-white/5 lg:col-span-1" />
+        <div className="grid grid-cols-2 gap-4 lg:col-span-2">
+          <div className="h-[96px] rounded-[var(--radius-card)] bg-gray-200 dark:bg-white/5" />
+          <div className="h-[96px] rounded-[var(--radius-card)] bg-gray-200 dark:bg-white/5" />
+          <div className="h-[96px] rounded-[var(--radius-card)] bg-gray-200 dark:bg-white/5" />
+          <div className="h-[96px] rounded-[var(--radius-card)] bg-gray-200 dark:bg-white/5" />
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="h-64 rounded-[var(--radius-card)] bg-gray-200 dark:bg-white/5 lg:col-span-2" />
+        <div className="h-64 rounded-[var(--radius-card)] bg-gray-200 dark:bg-white/5 lg:col-span-1" />
+      </div>
+    </div>
+  )
+}
+
+// Premium-pass hero page: SaaS-grade polish. Structural skeletons, robust empty states,
+// consistent typographic hierarchy, and responsive grid alignment.
 export function DashboardPage() {
   const { dataVersion } = useAppData()
   const dashboard = useBackendResource(api.getDashboard, getLocalDashboard, [dataVersion])
   const aiInsights = useBackendResource(fetchAndGenerateAIInsights, getLocalAIInsights, [dataVersion])
   const alertsRes = useBackendResource(api.getAlerts, getLocalAlerts, [dataVersion])
 
-  if (dashboard.loading || aiInsights.loading || alertsRes.loading) return <LoadingState label="Loading your dashboard…" />
+  if (dashboard.loading || aiInsights.loading || alertsRes.loading) return <DashboardSkeleton />
   if (!dashboard.data) return <ErrorState message={dashboard.error} onRetry={dashboard.retry} />
 
   const {
@@ -58,10 +83,7 @@ export function DashboardPage() {
   } = dashboard.data
   const topDecisions = decisions.slice(0, 3)
 
-  // Smart Alerts (its own backend resource — /api/alerts) mapped into the
-  // same widget shapes the Dashboard cards expect. Mirrors the mapping
-  // backend/controllers/dashboardController.js does server-side, kept in
-  // sync intentionally since both read the same alertsService output.
+  // Smart Alerts
   const alertsData = alertsRes.data
   const recentAlerts = alertsData
     ? alertsData.alerts.slice(0, 5).map((a) => ({ id: a.id, type: a.type, text: a.text }))
@@ -83,8 +105,8 @@ export function DashboardPage() {
         className="flex items-center justify-between"
       >
         <div>
-          <h1 className="text-xl font-semibold">Dashboard</h1>
-          <p className="text-sm text-[var(--color-muted)] dark:text-[var(--color-muted-dark)]">
+          <h1 className="text-xl font-semibold text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">Dashboard</h1>
+          <p className="mt-0.5 text-sm text-[var(--color-muted)] dark:text-[var(--color-muted-dark)]">
             Here's what's happening with your business today.
           </p>
         </div>
@@ -118,22 +140,24 @@ export function DashboardPage() {
         transition={{ duration: 0.45, delay: 0.05 }}
         className="grid grid-cols-1 gap-4 lg:grid-cols-3"
       >
-        <Card className="relative overflow-hidden lg:col-span-1">
+        <Card className="relative flex flex-col justify-between overflow-hidden lg:col-span-1">
           <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[var(--color-accent-soft)] blur-2xl dark:bg-[var(--color-accent-soft-dark)]" />
-          <div className="relative flex items-center gap-2">
-            <PulseDot />
-            <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-muted)]">Business Health Score</p>
-          </div>
-          <p className="font-data relative mt-2 text-4xl font-bold">{businessHealthScore.score}</p>
-          <p className={`relative mt-1 text-xs font-medium ${businessHealthScore.change < 0 ? 'text-red-600' : 'text-green-600'}`}>
-            {businessHealthScore.change > 0 ? '+' : ''}{businessHealthScore.change} pts vs last month
-          </p>
-          {!aiInsights.data.isEmpty && (
-            <p className="relative mt-1 text-xs text-[var(--color-muted)]">
-              BI Score: <span className="font-data font-medium text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">{aiInsights.data.businessIntelligenceScore.overall}/100</span>
+          <div>
+            <div className="relative flex items-center gap-2">
+              <PulseDot />
+              <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-muted)]">Business Health Score</p>
+            </div>
+            <p className="font-data relative mt-3 text-4xl font-bold">{businessHealthScore.score}</p>
+            <p className={`relative mt-2 text-xs font-medium ${businessHealthScore.change < 0 ? 'text-red-600 dark:text-red-400' : 'text-green-600 dark:text-green-400'}`}>
+              {businessHealthScore.change > 0 ? '+' : ''}{businessHealthScore.change} pts vs last month
             </p>
-          )}
-          <Link to="/app/business-health" className="relative mt-3 inline-block text-xs font-medium text-[var(--color-accent)] hover:underline">
+            {!aiInsights.data.isEmpty && (
+              <p className="relative mt-1 text-xs text-[var(--color-muted)]">
+                BI Score: <span className="font-data font-medium text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">{aiInsights.data.businessIntelligenceScore.overall}/100</span>
+              </p>
+            )}
+          </div>
+          <Link to="/app/business-health" className="relative mt-4 inline-flex items-center text-xs font-medium text-[var(--color-accent)] hover:underline">
             View breakdown →
           </Link>
         </Card>
@@ -150,30 +174,36 @@ export function DashboardPage() {
         animate="show"
         variants={fadeUp}
         transition={{ duration: 0.45, delay: 0.1 }}
-        className="grid grid-cols-1 gap-4 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-4 md:grid-cols-3"
       >
-        <Card className="transition-shadow duration-200 hover:shadow-lg hover:shadow-black/5 lg:col-span-2">
-          <div className="mb-2 flex items-center justify-between">
+        <Card className="flex flex-col lg:col-span-2">
+          <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Zap size={15} className="text-[var(--color-accent)]" />
               <p className="text-sm font-semibold">Sales Forecast</p>
             </div>
-            <Link to="/app/forecast" className="text-xs font-medium text-[var(--color-accent)] hover:underline">View details →</Link>
+            <Link to="/app/forecast" className="inline-flex items-center text-xs font-medium text-[var(--color-accent)] hover:underline">View details →</Link>
           </div>
           <ForecastChart data={forecastData} />
         </Card>
-        <Card className="transition-shadow duration-200 hover:shadow-lg hover:shadow-black/5 lg:col-span-1">
-          <div className="mb-1 flex items-center justify-between">
+        <Card className="flex flex-col lg:col-span-1">
+          <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Sparkles size={15} className="text-[var(--color-accent)]" />
               <p className="text-sm font-semibold">AI Decision Center</p>
             </div>
-            <Link to="/app/decision-center" className="text-xs font-medium text-[var(--color-accent)] hover:underline">See all →</Link>
+            <Link to="/app/decision-center" className="inline-flex items-center text-xs font-medium text-[var(--color-accent)] hover:underline">See all →</Link>
           </div>
-          <div>
-            {topDecisions.map((d) => (
-              <DecisionFeedItem key={d.id} decision={d} />
-            ))}
+          <div className="flex-1">
+            {topDecisions.length === 0 ? (
+              <SectionEmptyState icon={Sparkles} message="No AI decisions generated for this dataset." />
+            ) : (
+              <div className="divide-y divide-[var(--color-border)] dark:divide-[var(--color-border-dark)]">
+                {topDecisions.map((d) => (
+                  <DecisionFeedItem key={d.id} decision={d} />
+                ))}
+              </div>
+            )}
           </div>
         </Card>
       </motion.div>
@@ -184,47 +214,59 @@ export function DashboardPage() {
         animate="show"
         variants={fadeUp}
         transition={{ duration: 0.45, delay: 0.15 }}
-        className="grid grid-cols-1 gap-4 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-4 md:grid-cols-3"
       >
-        <Card className="transition-shadow duration-200 hover:shadow-lg hover:shadow-black/5">
-          <div className="mb-3 flex items-center gap-2">
+        <Card>
+          <div className="mb-4 flex items-center gap-2">
             <Package size={15} className="text-[var(--color-accent)]" />
             <p className="text-sm font-semibold">Top Products</p>
           </div>
-          <ul className="space-y-2.5">
-            {topProducts.map((p) => (
-              <li key={p.name} className="flex items-center justify-between text-sm">
-                <span className="truncate pr-2 text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">{p.name}</span>
-                <span className="font-data shrink-0 text-[var(--color-muted)]">{formatCurrency(p.revenue, { compact: true })}</span>
-              </li>
-            ))}
-          </ul>
+          {topProducts.length === 0 ? (
+            <SectionEmptyState icon={Package} message="No product data available yet." />
+          ) : (
+            <ul className="divide-y divide-[var(--color-border)] dark:divide-[var(--color-border-dark)]">
+              {topProducts.map((p) => (
+                <li key={p.name} className="flex items-center justify-between px-1 py-3 text-sm transition-colors hover:bg-gray-50/50 dark:hover:bg-white/5 sm:-mx-1 sm:rounded-sm">
+                  <span className="truncate pr-2 font-medium text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">{p.name}</span>
+                  <span className="font-data shrink-0 text-[var(--color-muted)]">{formatCurrency(p.revenue, { compact: true })}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
-        <Card className="transition-shadow duration-200 hover:shadow-lg hover:shadow-black/5">
-          <div className="mb-3 flex items-center gap-2">
+        <Card>
+          <div className="mb-4 flex items-center gap-2">
             <Crown size={15} className="text-[var(--color-accent)]" />
             <p className="text-sm font-semibold">Top Customers</p>
           </div>
-          <ul className="space-y-2.5">
-            {topCustomers.map((c) => (
-              <li key={c.name} className="flex items-center justify-between text-sm">
-                <span className="text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">{c.name}</span>
-                <span className="font-data text-[var(--color-muted)]">{formatCurrency(c.ltv, { compact: true })}</span>
-              </li>
-            ))}
-          </ul>
+          {topCustomers.length === 0 ? (
+            <SectionEmptyState icon={Crown} message="No customer data available." />
+          ) : (
+            <ul className="divide-y divide-[var(--color-border)] dark:divide-[var(--color-border-dark)]">
+              {topCustomers.map((c) => (
+                <li key={c.name} className="flex items-center justify-between px-1 py-3 text-sm transition-colors hover:bg-gray-50/50 dark:hover:bg-white/5 sm:-mx-1 sm:rounded-sm">
+                  <span className="font-medium text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">{c.name}</span>
+                  <span className="font-data text-[var(--color-muted)]">{formatCurrency(c.ltv, { compact: true })}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
-        <Card className="transition-shadow duration-200 hover:shadow-lg hover:shadow-black/5">
-          <p className="mb-3 text-sm font-semibold">Quick Actions</p>
-          <ul className="space-y-2">
-            {quickActions.map((a) => (
-              <li key={a.id}>
-                <button className="w-full rounded-lg border border-[var(--color-border)] px-3 py-2 text-left text-sm transition-colors hover:border-[var(--color-accent)] hover:bg-gray-50 dark:border-[var(--color-border-dark)] dark:hover:bg-white/5">
-                  {a.label}
-                </button>
-              </li>
-            ))}
-          </ul>
+        <Card>
+          <p className="mb-4 text-sm font-semibold">Quick Actions</p>
+          {quickActions.length === 0 ? (
+            <SectionEmptyState message="No actions available." />
+          ) : (
+            <ul className="space-y-2.5">
+              {quickActions.map((a) => (
+                <li key={a.id}>
+                  <button className="w-full rounded-lg border border-[var(--color-border)] px-3 py-2.5 text-left text-sm font-medium transition-colors hover:border-[var(--color-accent)] hover:bg-gray-50 dark:border-[var(--color-border-dark)] dark:hover:bg-white/5">
+                    {a.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
       </motion.div>
 
@@ -234,53 +276,65 @@ export function DashboardPage() {
         animate="show"
         variants={fadeUp}
         transition={{ duration: 0.45, delay: 0.2 }}
-        className="grid grid-cols-1 gap-4 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-4 md:grid-cols-3"
       >
-        <Card className="transition-shadow duration-200 hover:shadow-lg hover:shadow-black/5">
-          <div className="mb-3 flex items-center gap-2">
+        <Card>
+          <div className="mb-4 flex items-center gap-2">
             <Bell size={15} className="text-[var(--color-danger)]" />
             <p className="text-sm font-semibold">Recent Alerts</p>
           </div>
-          <ul className="space-y-2">
-            {recentAlerts.map((a) => (
-              <li key={a.id} className="flex items-start gap-2 text-sm">
-                <Badge variant={a.type === 'danger' ? 'danger' : 'warning'} className="mt-0.5 shrink-0">•</Badge>
-                <span className="text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">{a.text}</span>
-              </li>
-            ))}
-          </ul>
+          {recentAlerts.length === 0 ? (
+            <SectionEmptyState icon={Bell} message="No alerts detected." />
+          ) : (
+            <ul className="divide-y divide-[var(--color-border)] dark:divide-[var(--color-border-dark)]">
+              {recentAlerts.map((a) => (
+                <li key={a.id} className="flex items-start gap-2.5 px-1 py-3 text-sm transition-colors hover:bg-gray-50/50 dark:hover:bg-white/5 sm:-mx-1 sm:rounded-sm">
+                  <Badge variant={a.type === 'danger' ? 'danger' : 'warning'} className="mt-0.5 shrink-0">•</Badge>
+                  <span className="leading-snug text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">{a.text}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
-        <Card className="transition-shadow duration-200 hover:shadow-lg hover:shadow-black/5">
-          <div className="mb-3 flex items-center gap-2">
+        <Card>
+          <div className="mb-4 flex items-center gap-2">
             <AlertTriangle size={15} className="text-[var(--color-warning)]" />
             <p className="text-sm font-semibold">Upcoming Risks</p>
           </div>
-          <ul className="space-y-2">
-            {upcomingRisks.map((r) => (
-              <li key={r.id} className="flex items-center justify-between text-sm">
-                <span className="text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">{r.text}</span>
-                <Badge variant="danger">{r.impact}</Badge>
-              </li>
-            ))}
-          </ul>
+          {upcomingRisks.length === 0 ? (
+            <SectionEmptyState icon={AlertTriangle} message="No upcoming risks." />
+          ) : (
+            <ul className="divide-y divide-[var(--color-border)] dark:divide-[var(--color-border-dark)]">
+              {upcomingRisks.map((r) => (
+                <li key={r.id} className="flex items-center justify-between px-1 py-3 text-sm transition-colors hover:bg-gray-50/50 dark:hover:bg-white/5 sm:-mx-1 sm:rounded-sm">
+                  <span className="pr-2 font-medium text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">{r.text}</span>
+                  <Badge variant="danger" className="shrink-0">{r.impact}</Badge>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
-        <Card className="transition-shadow duration-200 hover:shadow-lg hover:shadow-black/5">
-          <div className="mb-3 flex items-center gap-2">
+        <Card>
+          <div className="mb-4 flex items-center gap-2">
             <OppIcon size={15} className="text-[var(--color-success)]" />
             <p className="text-sm font-semibold">Business Opportunities</p>
           </div>
-          <ul className="space-y-2">
-            {businessOpportunities.map((o) => (
-              <li key={o.id} className="flex items-center justify-between text-sm">
-                <span className="text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">{o.text}</span>
-                <Badge variant="success">{o.impact}</Badge>
-              </li>
-            ))}
-          </ul>
+          {businessOpportunities.length === 0 ? (
+            <SectionEmptyState icon={OppIcon} message="No opportunities identified." />
+          ) : (
+            <ul className="divide-y divide-[var(--color-border)] dark:divide-[var(--color-border-dark)]">
+              {businessOpportunities.map((o) => (
+                <li key={o.id} className="flex items-center justify-between px-1 py-3 text-sm transition-colors hover:bg-gray-50/50 dark:hover:bg-white/5 sm:-mx-1 sm:rounded-sm">
+                  <span className="pr-2 font-medium text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">{o.text}</span>
+                  <Badge variant="success" className="shrink-0">{o.impact}</Badge>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
       </motion.div>
 
-      {/* Row 5 (Sprint 10B): KPI Comparison Cards — current vs previous period */}
+      {/* Row 5 (Sprint 10B): KPI Comparison Cards */}
       {!aiInsights.data.isEmpty && (
         <motion.div
           initial="hidden"

@@ -39,6 +39,15 @@ export function EmptyState({ message = 'No data yet.' }) {
   )
 }
 
+export function SectionEmptyState({ icon: Icon = Inbox, message }) {
+  return (
+    <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--color-border)] py-8 text-center dark:border-[var(--color-border-dark)]">
+      <Icon size={18} className="text-[var(--color-muted)] opacity-50" />
+      <p className="text-xs text-[var(--color-muted)]">{message}</p>
+    </div>
+  )
+}
+
 // Small inline banner (not a blocking state) shown alongside already-rendered
 // fallback data, so a backend outage degrades gracefully instead of blanking the page.
 export function FallbackBanner({ onRetry }) {

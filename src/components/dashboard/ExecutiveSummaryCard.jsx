@@ -53,19 +53,19 @@ export function ExecutiveSummaryCard({ insights }) {
       </Section>
 
       <Section icon={ThumbsUp} title="Key Wins">
-        <ul className="space-y-1 text-sm">
+        <ul className="space-y-1 text-sm text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">
           {ei.keyWins.map((w, i) => <li key={i}>• {w}</li>)}
         </ul>
       </Section>
 
       <Section icon={ShieldAlert} title="Key Risks">
-        <ul className="space-y-1 text-sm">
+        <ul className="space-y-1 text-sm text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">
           {ei.keyRisks.map((r, i) => <li key={i}>• {r}</li>)}
         </ul>
       </Section>
 
       <Section icon={Target} title="Growth Opportunities">
-        <ul className="space-y-1 text-sm">
+        <ul className="space-y-1 text-sm text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">
           {ei.growthOpportunities.map((o, i) => <li key={i}>• {o}</li>)}
         </ul>
       </Section>
@@ -76,7 +76,7 @@ export function ExecutiveSummaryCard({ insights }) {
       </div>
 
       <Section icon={ListChecks} title="Next Steps">
-        <ul className="space-y-1 text-sm">
+        <ul className="space-y-1 text-sm text-[var(--color-ink)] dark:text-[var(--color-ink-dark)]">
           {ei.nextSteps.map((s, i) => <li key={i}>{i + 1}. {s}</li>)}
         </ul>
       </Section>
